@@ -1,0 +1,89 @@
+#!/bin/bash
+
+set -euo pipefail
+
+usage() {
+  cat <<'HELP'
+Usage: scripts/my-way-release <old-base-tag> <new-release-tag> [new-branch]
+
+Run from your clean custom branch. Fetch both upstream tags, create a new
+branch, and replay the commits after the old base onto the new release.
+The source branch is preserved. Nothing is installed or pushed.
+
+Example (when that upstream release exists):
+  git switch v4.5-myway
+  scripts/my-way-release v4.5.0 v4.6.0 v4.6-myway
+
+The default branch name is <new-release-tag>-myway.
+OMARCHY_UPSTREAM_REPO can override the upstream Git URL or path.
+HELP
+}
+
+fail() {
+  printf 'my-way-release: %s\n' "$*" >&2
+  exit 1
+}
+
+# Read the entire function before switching revisions: the release being
+# checked out may not contain this script yet.
+main() {
+  if [[ ${1:-} == "--help" || ${1:-} == "-h" ]]; then
+    usage
+    return
+  fi
+  if (( $# < 2 || $# > 3 )); then
+    usage >&2
+    return 1
+  fi
+
+  local old_tag=$1 new_tag=$2 branch=${3:-$2-myway}
+  local upstream=${OMARCHY_UPSTREAM_REPO:-https://github.com/omacom/omarchy.git}
+  local root source source_commit old_commit new_commit state
+
+  [[ $old_tag != "$new_tag" ]] || fail "Choose a different target release tag."
+  git check-ref-format "refs/tags/$old_tag" >/dev/null || fail "Invalid old tag: $old_tag"
+  git check-ref-format "refs/tags/$new_tag" >/dev/null || fail "Invalid new tag: $new_tag"
+  [[ $branch != -* && $branch != "HEAD" ]] || fail "Invalid branch: $branch"
+  git check-ref-format "refs/heads/$branch" >/dev/null || fail "Invalid branch: $branch"
+  root=$(git rev-parse --show-toplevel) || fail "Run inside the source checkout."
+  cd "$root"
+  source=$(git symbolic-ref --quiet --short HEAD) || fail "Check out your custom branch first."
+  source_commit=$(git rev-parse HEAD)
+
+  for state in rebase-merge rebase-apply sequencer MERGE_HEAD CHERRY_PICK_HEAD REVERT_HEAD; do
+    [[ ! -e $(git rev-parse --git-path "$state") ]] || fail "Finish or abort the current Git operation first."
+  done
+  [[ -z $(git status --porcelain --untracked-files=all) ]] || fail "Commit or stash your changes, including untracked files, first."
+  if git show-ref --verify --quiet "refs/heads/$branch"; then
+    fail "Branch $branch already exists; choose a new name."
+  fi
+
+  # Explicit tag refs avoid fetching unrelated branches. Never force-update a
+  # local tag: a mismatch must be reviewed instead of silently changing a base.
+  git fetch --no-tags -- "$upstream" \
+    "refs/tags/$old_tag:refs/tags/$old_tag" \
+    "refs/tags/$new_tag:refs/tags/$new_tag"
+  old_commit=$(git rev-parse --verify "refs/tags/$old_tag^{commit}")
+  new_commit=$(git rev-parse --verify "refs/tags/$new_tag^{commit}")
+  git merge-base --is-ancestor "$old_commit" "$source_commit" || fail "$old_tag is not an ancestor of $source."
+  [[ -z $(git rev-list --merges "$old_commit..$source_commit") ]] || fail "The custom range contains merges. Select a linear patch branch before replaying it."
+  [[ $old_commit != "$source_commit" ]] || fail "There are no custom commits after $old_tag."
+
+  printf '\nReplaying these commits from %s onto %s:\n' "$source" "$new_tag"
+  git log --reverse --format='%h %s' "$old_commit..$source_commit"
+  git switch --no-track -c "$branch" "$source_commit"
+  if ! git -c rebase.updateRefs=false rebase --onto "$new_commit" "$old_commit"; then
+    printf '\nReplay stopped on %s. Your original branch %s is unchanged.\n' "$branch" "$source" >&2
+    printf 'Resolve conflicts, git add the resolved files, then run git rebase --continue.\n' >&2
+    printf 'Use git rebase --skip only when the stopped patch is already present or no longer needed.\n' >&2
+    printf 'To cancel, run git rebase --abort, then git switch %q.\n' "$source" >&2
+    return 1
+  fi
+
+  printf '\nCreated %s from %s. Source branch %s is unchanged.\n' "$branch" "$new_tag" "$source"
+  printf 'Review the diff and upstream additions, run checks, and update docs/my-way.md for the new base.\n'
+  printf 'Keep any new GitHub workflow files disabled before pushing.\n'
+  printf 'When ready: git push -u origin %q\n' "$branch"
+}
+
+main "$@"

@@ -34,6 +34,38 @@ Checking out this branch does not apply it to the running system. Dev-linking, r
 
 The branch is based on upstream `v4.5.0`, with personal changes maintained as commits. Upstream development changes from `quattro` are not part of this base. Publishing this branch does not create a release or redirect the installed updater to this fork's GitHub releases. That updater change is still pending.
 
+## Porting to another upstream release
+
+Use `scripts/my-way-release` from a clean custom branch. It fetches the old and new release tags from `https://github.com/omacom/omarchy.git`, creates a new branch, and rebases only the commits after the old tag onto the new tag. The original branch stays intact, even if Git's `rebase.updateRefs` setting is enabled. It does not install anything, push, or publish a GitHub release.
+
+For example, when an upstream `v4.6.0` tag exists:
+
+```bash
+git switch v4.5-myway
+scripts/my-way-release v4.5.0 v4.6.0 v4.6-myway
+```
+
+The first tag must be the exact release your current custom branch is based on. The second is the release to move to. The optional third argument names the new branch; without it, the script uses `<new-release-tag>-myway`. Commit or stash pending work first. Existing destination branches and custom commit ranges containing merges are rejected rather than overwritten or flattened.
+
+If a patch conflicts, resolve the files and continue the normal Git rebase:
+
+```bash
+git status
+# Edit each conflicted file, then stage the resolved paths.
+git add path/to/resolved-file
+git rebase --continue
+```
+
+Repeat until the rebase finishes. Use `git rebase --skip` only after reviewing a patch and confirming it is already upstream or no longer needed. To cancel, run `git rebase --abort`, then switch back to the original branch. The new branch is retained; choose another name if retrying the script.
+
+A clean replay does not prove that new upstream defaults match this fork. Review the changes and any new packages, shortcuts, or migrations. Rename any newly introduced `.github/workflows/*.yml` or `.yaml` files to append `.disabled` before pushing. Update the branch and base references in this document and the README, run the relevant checks, and commit any follow-up fixes. Then push explicitly:
+
+```bash
+git push -u origin v4.6-myway
+```
+
+For the next release, start from `v4.6-myway` and pass `v4.6.0` as the old base, so upstream commits from earlier releases are not replayed as personal patches. `OMARCHY_UPSTREAM_REPO` can override the upstream URL or use a local repository for testing.
+
 ## TODO
 
 - Switch the interactive shell to zsh. Bash scripts remain Bash scripts.
