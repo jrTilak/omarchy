@@ -1,0 +1,11 @@
+#!/bin/bash
+
+# omarchy:summary=Launch Bitwarden or start its installer when missing.
+
+set -e
+
+if omarchy-cmd-present bitwarden; then
+  exec setsid uwsm-app -- gtk-launch bitwarden
+else
+  exec omarchy-install-and-launch Bitwarden 'bitwarden bitwarden-cli' bitwarden
+fi

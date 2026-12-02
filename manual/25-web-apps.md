@@ -2,23 +2,17 @@
 
 You can add your own web apps using _Install > Web App_ in the Omarchy menu (`Super + Space`). It'll ask you for the app name, app URL, and the icon URL, if it can't retrieve it via favicon. You can get great PNG icons for many popular web apps on [Dashboard Icons](https://dashboardicons.com).
 
-They'll then be accessible through the app launcher (`Super + Space`), and use the beautiful frameless web-app window.
+They are accessible through the app launcher (`Super + Space`). Zen opens them in regular browser windows; Chromium-family browsers use app windows.
 
 If you wish to remove a web app, just go to _Remove > Web App_ in the Omarchy menu.
 
-It's best if you log into all your accounts using a regular browser before using the web app shortcuts. The thin wrapper frame doesn't work well with 1password, so just easier to be logged in directly first.
+Sign in to each website in your selected browser. The shortcuts use that browser's existing profile.
 
 All the keyboard hotkeys for these web apps can be changed in `~/.config/hypr/bindings.lua`.
 
-When you're in a web app, you can copy the current URL to the clipboard using `Shift + Alt + L`.
+Chromium-family web apps support copying the current URL with `Shift + Alt + L`. In Zen, use the normal address bar.
 
 By default, Omarchy already ships with an assortment of default apps:
-
-## Grok
-
-[Grok](https://grok.com) is xAI's chat bot.
-
-You can start Grok using `Super + Shift + Alt + A`.
 
 ## WhatsApp
 

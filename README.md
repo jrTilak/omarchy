@@ -1,6 +1,6 @@
 # Omarchy
 
-This fork keeps personal changes on `my-way`. See [my-way defaults and TODOs](docs/my-way.md).
+This fork keeps personal changes on `v4.5-myway`, based on the upstream `v4.5.0` release tag. See [my-way defaults and TODOs](docs/my-way.md).
 
 Omarchy is a beautiful, fun & agentic Linux distribution by DHH.
 

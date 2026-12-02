@@ -135,15 +135,12 @@ Resize shortcuts use physical keys `code:20` and `code:21` (XKB `<AE11>` and `<A
 | `Super + Shift + Alt + B`           | Browser (private/incognito)    |
 | `Super + Shift + F`           | File manager    |
 | `Super + Shift + Alt + F`           | File manager in cwd of terminal    |
-| `Super + Shift + Alt + M`           | Music (cliamp)    |
-| `Super + Shift + /`           | Password manager (1password)    |
+| `Super + Shift + /`           | Password manager (Bitwarden)    |
 | `Super + Shift + Q`           | Calculator (Omacalc)    |
 | `Super + Shift + T`           | Activity (btop)    |
 | `Super + Shift + N`           | Editor (Neovim)  |
-| `Super + Shift + Alt + A`           | AI (Grok)  |
 | `Super + Shift + G`           | Messenger (Signal)  |
 | `Super + Shift + Alt + G`           | Messenger (WhatsApp)  |
-| `Super + Shift + Ctrl + G`           | Messenger (Google)  |
 | `Super + Shift + O`           | Obsidian  |
 | `Super + Shift + W`           | Writing (Omawrite)  |
 | `Super + Shift + Y`           | YouTube |
@@ -238,61 +235,22 @@ All style options are also accessible under _Style_ in the Omarchy menu (`Super 
 
 ## Tmux
 
-The prefix key is `Ctrl + Space` (`Ctrl + B` also works). You can change these bindings in `~/.config/tmux/tmux.conf`.
+Tmux uses its stock keybindings with `Ctrl + b` as the prefix. Press the prefix, release it, then press the next key. No Omarchy shortcut overrides are loaded.
 
-### Panes
+| Keys after prefix | Function |
+| ----------------- | -------- |
+| `%` | Split into left and right panes |
+| `"` | Split into top and bottom panes |
+| Arrow keys | Move between panes |
+| `c` | New window |
+| `n` / `p` | Next / previous window |
+| `,` | Rename window |
+| `s` | Choose session |
+| `d` | Detach |
+| `[` | Enter copy mode |
+| `?` | Show the complete keybinding list |
 
-| Hotkey                  | Function              |
-| ----------------------- | --------------------- |
-| `Prefix + v` | Split pane beside (vertical) |
-| `Prefix + h` | Split pane below (horizontal) |
-| `Prefix + x` | Kill pane |
-| `Prefix + z` | Toggle pane zoom (fullscreen) |
-| `Alt + Enter` | Split pane below (no prefix) |
-| `Alt + Shift + Enter` | Split pane beside (no prefix) |
-| `Alt + Escape` | Kill pane (no prefix) |
-| `Ctrl + Alt + Arrows` | Move between panes |
-| `Ctrl + Alt + Shift + Arrows` | Resize panes |
-
-### Windows
-
-| Hotkey                  | Function              |
-| ----------------------- | --------------------- |
-| `Prefix + c` | New window |
-| `Prefix + k` | Kill window |
-| `Prefix + r` | Rename window |
-| `Alt + 1-9` | Go to specific window |
-| `Alt + Arrow Left/Right` | Move between windows |
-| `Alt + Shift + Arrow Left/Right` | Move window left/right |
-
-### Sessions
-
-| Hotkey                  | Function              |
-| ----------------------- | --------------------- |
-| `Prefix + C` | New session |
-| `Prefix + K` | Kill session |
-| `Prefix + R` | Rename session |
-| `Prefix + N` | Next session |
-| `Prefix + P` | Previous session |
-| `Alt + Arrow Up/Down` | Move between sessions |
-| `Prefix + s` | List sessions |
-| `Prefix + d` | Detach from session |
-
-### Copy mode (vi-style)
-
-| Hotkey                  | Function              |
-| ----------------------- | --------------------- |
-| `Prefix + [` | Enter copy mode |
-| `v` | Begin selection (in copy mode) |
-| `y` | Copy selection (in copy mode) |
-
-### General
-
-| Hotkey                  | Function              |
-| ----------------------- | --------------------- |
-| `Prefix + q` | Reload config |
-| `Prefix + ?` | Show Tmux keybindings |
-| `Prefix + :` | Command prompt |
+Existing tmux servers keep their old bindings until their sessions end. The migration backs up and resets the config without closing sessions.
 
 ### Tmux layout functions
 

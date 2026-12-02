@@ -14,7 +14,7 @@ fi
 omarchy-install-terminal kitty
 omarchy-default-terminal --install kitty
 omarchy-default-browser --install zen
-omarchy-pkg-drop chromium google-chrome foot herdr omacut aether cliamp
+omarchy-pkg-drop chromium google-chrome foot herdr omacut aether cliamp gliff
 
 backup_dir="$HOME/.local/state/omarchy/my-way-backup"
 mkdir -p "$backup_dir/applications" "$HOME/.local/share/applications"
@@ -42,7 +42,7 @@ for app in "${removed_apps[@]}"; do
 done
 update-desktop-database "$HOME/.local/share/applications"
 
-for app in "${removed_apps[@]}" cliamp aether omacut foot chromium google-chrome; do
+for app in "${removed_apps[@]}" cliamp aether omacut gliff foot chromium google-chrome; do
   omarchy-dock unpin "$app" >/dev/null
 done
 

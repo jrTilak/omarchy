@@ -6,17 +6,17 @@ Omarchy is mostly focused on providing free, open source software, but it's not 
 
 Keeping your passwords in a password manager is a best practice. Doubly so if you're working with a team. And [1password](https://1password.com/) is a great solution, which also comes with a command line tool for integrating key lookups in scripts.
 
-You start 1Password with `Super + Shift + /`. If it isn't installed yet, that hotkey kicks off the installation first (you can also use _Install > Service > 1Password_ from the Omarchy menu). The installer sets up the 1Password extension for Chromium as well.
+1Password remains an optional alternative under _Install > Service > 1Password_ in the Omarchy menu. The installer sets up its Chromium extension as well.
 
 ## Bitwarden
 
-[Bitwarden](https://bitwarden.com/) is the open source alternative in the password manager space, with a free tier that covers most personal use. Install it with _Install > Service > Bitwarden_ from the Omarchy menu, which brings along the Bitwarden command line tool as well.
+[Bitwarden](https://bitwarden.com/) is the default password manager for my-way. Open it with `Super + Shift + /`. If it is missing, the shortcut starts its installer, which installs the desktop app and command line tool before opening it. You can also use _Install > Service > Bitwarden_ from the Omarchy menu.
 
 ## Spotify
 
 [Spotify](https://spotify.com/) is the world's most popular streaming music service. And the Linux application provides everything you'd expect, including offline playing.
 
-You start Spotify using `Super + Shift + M`. Like 1Password, the hotkey kicks off the installation first if Spotify isn't installed yet (or use _Install > Service > Spotify_ from the Omarchy menu).
+Spotify remains optional under _Install > Service > Spotify_. Its default shortcut is removed in this fork.
 
 ## Slack
 
