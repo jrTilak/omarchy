@@ -73,14 +73,10 @@ settle() {
   [[ -e $OMARCHY_REGION_FILE ]] && cat "$OMARCHY_REGION_FILE" || echo global
 }
 printf 'KEYBOARD=Chinese (Simplified, Pinyin)\nTIMEZONE=Asia/Shanghai\nREGION=cn\n' >"$OMARCHY_FORM_DEFAULTS"
-for case in Asia/Shanghai:cn UTC:cn Europe/Copenhagen:cn Asia/Hong_Kong:global Hongkong:global Asia/Macau:global Asia/Macao:global Asia/Taipei:global ROC:global; do
-  [[ $(settle "${case%%:*}") == "${case#*:}" ]] || fail "an owner in ${case%%:*} gets the ${case#*:} region"
-  if [[ ${case#*:} == global ]]; then
-    grep -qx "apply stable $region_root" "$REGION_LOG" || fail "leaving China re-renders pacman for the installed channel" "$(cat "$REGION_LOG")"
-  else
-    [[ ! -s $REGION_LOG ]] || fail "keeping the region leaves pacman alone"
-  fi
+for timezone in Asia/Shanghai UTC Europe/Copenhagen Asia/Hong_Kong Asia/Taipei; do
+  [[ $(settle "$timezone") == global ]] || fail "an owner in $timezone gets global mirrors"
+  grep -qx "apply stable $region_root" "$REGION_LOG" || fail "retiring the region refreshes the installed channel"
 done
 printf 'KEYBOARD=English (US)\n' >"$OMARCHY_FORM_DEFAULTS"
-[[ $(settle Asia/Taipei) == cn && ! -s $REGION_LOG ]] || fail "a region the media did not choose is left alone"
-pass "a deferred install settles the media's region against the owner's timezone, and Hong Kong, Macau and Taiwan are always World"
+[[ $(settle Asia/Taipei) == global ]] || fail "legacy markers are removed regardless of media defaults"
+pass "owner provisioning retires regional mirrors independently of language and timezone"

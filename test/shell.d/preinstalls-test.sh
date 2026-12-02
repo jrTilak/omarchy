@@ -131,7 +131,7 @@ for package in "${restored[@]}"; do
 done
 pass "every preinstall is shipped in omarchy-base.packages"
 
-for package in omacut monologue omacalc omawrite hype signed; do
+for package in monologue omacalc omawrite hype signed; do
   grep -qxF "$package" <<<"$(printf '%s\n' "${restored[@]}")" ||
     fail "preinstalls cover the Omacom apps" "$package is missing"
 done
@@ -174,3 +174,35 @@ touch "$mise_config"
 "$ROOT/bin/omarchy-remove-preinstalls" >/dev/null
 [[ -f $mise_config ]] || fail "Remove Preinstalls leaves the package-owned mise declarations in place"
 pass "Remove Preinstalls leaves the package-owned mise declarations in place"
+
+# Applying this profile must install replacements before removing the browser,
+# preserve user data, and leave a recoverable copy of the tmux configuration.
+for command in omarchy-install-terminal omarchy-default-terminal omarchy-dock; do
+  printf '#!/bin/bash\nexit 0\n' >"$mock_bin/$command"
+done
+cat >"$mock_bin/omarchy-default-browser" <<'SH'
+#!/bin/bash
+exit "${OMARCHY_TEST_BROWSER_STATUS:-0}"
+SH
+printf '#!/bin/bash\nexit 0\n' >"$mock_bin/update-desktop-database"
+chmod +x "$mock_bin"/*
+rm -f "$pkg_log"
+if OMARCHY_TEST_BROWSER_STATUS=1 "$ROOT/bin/omarchy-setup-my-way" >/dev/null 2>&1; then
+  fail "my-way reports a failed replacement browser install"
+fi
+[[ ! -e $pkg_log ]] || fail "my-way removes nothing before its replacement browser is ready"
+pass "my-way retains installed apps when the replacement browser fails"
+
+mkdir -p "$HOME/.local/share/applications" "$HOME/Games/vibes/mine"
+printf 'set -g prefix C-Space\n' >"$HOME/.tmux.conf"
+printf 'my custom launcher\n' >"$HOME/.local/share/applications/HEY.desktop"
+printf 'keep my game\n' >"$HOME/Games/vibes/mine/index.html"
+printf 'keep my app\n' >"$HOME/.local/share/applications/Mine.desktop"
+"$ROOT/bin/omarchy-setup-my-way" >/dev/null
+"$ROOT/bin/omarchy-setup-my-way" >/dev/null
+[[ ! -e $HOME/.tmux.conf ]] || fail "legacy tmux config still overrides the stock defaults"
+[[ $(<"$HOME/.local/state/omarchy/my-way-backup/tmux.conf") == 'set -g prefix C-Space' ]] || fail "the previous tmux config was not preserved"
+[[ $(<"$HOME/.local/state/omarchy/my-way-backup/applications/HEY.desktop") == 'my custom launcher' ]] || fail "repeat apply overwrote the original launcher backup"
+[[ $(<"$HOME/Games/vibes/mine/index.html") == 'keep my game' ]] || fail "my-way removed a personal game"
+[[ $(<"$HOME/.local/share/applications/Mine.desktop") == 'keep my app' ]] || fail "my-way changed an unrelated launcher"
+pass "my-way can be applied repeatedly while keeping backups and unrelated user data"

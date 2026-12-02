@@ -1,6 +1,6 @@
 #!/bin/bash
 
-# omarchy:summary=Display annotated Tmux keybindings using an interactive search menu.
+# omarchy:summary=Display Tmux keybindings using an interactive search menu.
 # omarchy:args=[--print|-p] [--config <path>]
 
 print_only=false
@@ -40,15 +40,12 @@ output_keybindings() (
   socket="$socket_dir/tmux"
   trap 'tmux -S "$socket" kill-server >/dev/null 2>&1 || true; rm -f "$socket"; rmdir "$socket_dir" 2>/dev/null || true' EXIT
   tmux -S "$socket" -f /dev/null start-server \; \
-    unbind-key -a -T prefix \; \
-    unbind-key -a -T root \; \
-    unbind-key -a -T copy-mode \; \
-    unbind-key -a -T copy-mode-vi \; \
     source-file "$config_file" \; \
     show-options -g prefix \; \
     show-options -g prefix2 \; \
     list-keys -aN -T prefix -P "prefix" \; \
     list-keys -aN -T root -P "root" \; \
+    list-keys -aN -T copy-mode -P "copy-mode" \; \
     list-keys -aN -T copy-mode-vi -P "copy-mode-vi" | awk '
 function key_part_text(part, is_modifier, part_count) {
   gsub(/^\\/, "", part)

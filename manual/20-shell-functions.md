@@ -21,7 +21,6 @@ Instant multi-pane development layouts for tmux:
 - `tdlm [ai]`: Create a `tdl` window for every subdirectory in the current directory.
 - `tsl [count] [command]`: Create a swarm of panes tiled in a grid, all running the same command (great for AI agents).
 
-The same layouts are available for Herdr as `hdl`, `hds`, `hdlm`, and `hsl`.
 
 ## Git worktrees
 

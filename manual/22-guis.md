@@ -34,12 +34,6 @@ You start Omawrite with `Super + Shift + W`.
 
 You start Pinta via the application launcher (`Super + Space`).
 
-## Aether
-
-[Aether](https://github.com/bjarneo/aether) is a theming application that can extract colors from a background image and turn them into a complete, cohesive theme. It's the easiest way to [make your own theme](43-making-your-own-theme.md).
-
-You start Aether via the application launcher (`Super + Space`).
-
 ## LocalSend
 
 [LocalSend](https://localsend.org/) lets you send files to other devices on the same network running the app, like Apple's AirDrop. It's cross-platform, though, so you can send files to and from Windows, macOS, Android, iOS, and of course Linux.
@@ -92,12 +86,6 @@ You start Signal with `Super + Shift + G`. It's not part of the base install, so
 [mpv](https://mpv.io/) is a simple, fast media player that'll play almost anything from any source. Great for watching videos.
 
 You start mpv via the application launcher (`Super + Space`) or just double-click on a video in the file manager.
-
-## Omacut
-
-[Omacut](https://github.com/omacom-io/omacut) is Omarchy's own dead-simple video trimmer. When all you need is to cut the start and end off a clip, it beats firing up a full video editor.
-
-You start Omacut via the application launcher (`Super + Space`).
 
 ## Monologue
 

@@ -1,7 +1,6 @@
 # Omarchy core package list pacstrapped by the ISO.
 # The ISO builder also reads this file when constructing the offline mirror.
 
-aether
 alsa-utils
 asdcontrol
 avahi
@@ -14,8 +13,6 @@ bluez-utils
 bolt
 brightnessctl
 btop
-chromium
-cliamp
 cups
 cups-filters
 cups-pk-helper
@@ -44,7 +41,6 @@ fd
 ffmpeg
 ffmpegthumbnailer
 fontconfig
-foot
 fzf
 git
 gliff
@@ -56,7 +52,6 @@ gum
 gvfs-mtp
 gvfs-nfs
 gvfs-smb
-herdr
 hype
 hyprland
 hyprland-guiutils
@@ -71,6 +66,7 @@ inxi
 networkmanager
 jq
 kernel-modules-hook
+kitty
 lazygit
 less
 libsecret
@@ -97,7 +93,6 @@ nss-mdns
 nvim
 obsidian
 omacalc
-omacut
 omawrite
 omarchy-nvim
 omarchy-hyprland-titlebars

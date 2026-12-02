@@ -197,8 +197,7 @@ HOME="$test_home" PATH="$mock_bin:$ROOT/bin:$PATH" OMARCHY_PATH="$ROOT" \
   OMARCHY_TEST_BROWSER_LAUNCH="$launch_log" OMARCHY_TEST_BROWSER_NOTIFY="$notify_log" \
   bash "$ROOT/bin/omarchy-launch-webapp" "https://example.test/app" 2>/dev/null || status=$?
 
-(( status == 1 )) || fail "web app launcher exits 1 when no browser is found" "status: $status"
-[[ ! -e $launch_log ]] || fail "web app launcher starts nothing when no browser is found" "$(cat "$launch_log")"
-grep -F "Web apps need a Chromium-based browser" "$notify_log" >/dev/null ||
-  fail "web app launcher asks for a Chromium-based browser" "$(cat "$notify_log" 2>/dev/null)"
-pass "web app launcher fails visibly instead of handing uwsm-app an empty command"
+(( status == 0 )) || fail "Firefox web shortcuts open without Chromium" "status: $status"
+grep -F -- '-- firefox --new-window https://example.test/app' "$launch_log" >/dev/null ||
+  fail "Firefox web shortcuts use a regular window" "$(cat "$launch_log" 2>/dev/null)"
+pass "Firefox web shortcuts work without a Chromium browser"

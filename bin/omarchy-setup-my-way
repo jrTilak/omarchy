@@ -1,0 +1,49 @@
+#!/bin/bash
+
+# omarchy:summary=Apply my-way's apps and defaults to an existing installation
+# omarchy:requires-sudo=true
+
+set -euo pipefail
+
+if (( EUID == 0 )); then
+  echo "Run omarchy-setup-my-way as your user, not with sudo." >&2
+  exit 1
+fi
+
+# Install replacements before removing the working browser or terminal.
+omarchy-install-terminal kitty
+omarchy-default-terminal --install kitty
+omarchy-default-browser --install zen
+omarchy-pkg-drop chromium google-chrome foot herdr omacut aether cliamp
+
+backup_dir="$HOME/.local/state/omarchy/my-way-backup"
+mkdir -p "$backup_dir/applications" "$HOME/.local/share/applications"
+
+# A legacy ~/.tmux.conf takes precedence over the XDG config. Keep a copy,
+# then use the stock configuration on the next tmux server start.
+if [[ -e $HOME/.tmux.conf || -L $HOME/.tmux.conf ]]; then
+  mv --backup=numbered "$HOME/.tmux.conf" "$backup_dir/tmux.conf"
+fi
+omarchy-refresh-config tmux/tmux.conf
+
+# Hidden overrides also suppress launchers left by an upstream system package.
+# Keep personal data (browser profiles, Herdr sessions, and ~/Games) untouched.
+removed_apps=(
+  Herdr "Game Vibes" ChatGPT HEY Basecamp "Google Messages" Zoom Spotify
+  Netflix X "Google Photos" "Google Maps" "Google Contacts"
+  Amap Bilibili DeepSeek Qwen Weibo
+)
+for app in "${removed_apps[@]}"; do
+  launcher="$HOME/.local/share/applications/$app.desktop"
+  if [[ -f $launcher && ! -e $backup_dir/applications/$app.desktop ]]; then
+    cp -a "$launcher" "$backup_dir/applications/"
+  fi
+  printf '[Desktop Entry]\nType=Application\nName=%s\nHidden=true\n' "$app" >"$launcher"
+done
+update-desktop-database "$HOME/.local/share/applications"
+
+for app in "${removed_apps[@]}" cliamp aether omacut foot chromium google-chrome; do
+  omarchy-dock unpin "$app" >/dev/null
+done
+
+echo "my-way defaults applied. Existing tmux servers keep their bindings until all their sessions end."

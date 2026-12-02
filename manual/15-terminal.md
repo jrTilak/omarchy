@@ -1,8 +1,6 @@
 # Terminal
 
-[Foot](https://codeberg.org/dnkl/foot) is the default terminal for Omarchy. It's fast, lightweight, and compatible with even old computers. It does not, however, support native tabs or splits.
-
-If you use Tmux, you may not mind, but if not, we fully support _Alacritty_, _Ghostty_, and _Kitty_ as options as well. Pick your preference under _Install > Terminal_ in the Omarchy menu.
+[Kitty](https://sw.kovidgoyal.net/kitty/) is the default terminal on the my-way branch. Other terminals remain available under _Install > Terminal_.
 
 You start a new terminal using `Super + Return`. (This binding will automatically point to whichever Terminal you've installed via _Install > Terminal_, and you can switch between installed terminals under _Setup > Defaults > Terminal_.)
 
@@ -10,9 +8,9 @@ You start a new terminal using `Super + Return`. (This binding will automaticall
 
 Tmux provides a consistent, programmable interface for panes, windows (aka tabs), and resumable sessions regardless of your terminal. It even works on remote hosts, so when you're SSH'ing into a server, you can use the same approach.
 
-You start a new Tmux session in a fresh terminal using `Super + Alt + Return`, and because Tmux is a persistent process, you can resume your session even if you close that terminal. Just hit `Ctrl + Space` (called the prefix key) then `s` to see all your active sessions.
+You start a new Tmux session in a fresh terminal using `Super + Alt + Return`, and because Tmux is a persistent process, you can resume your session even if you close that terminal. Just hit `Ctrl + b` (called the prefix key) then `s` to see all your active sessions.
 
-Omarchy ships with an ergonomically-optimized Tmux configuration, which has a lot of keybindings to learn, so keep [the cheatsheet handy](07-hotkeys.md#tmux).
+my-way uses stock Tmux keybindings. Press `Ctrl + b` then `?` for the built-in keybinding list.
 
 ## Tmux layout functions
 
@@ -30,7 +28,7 @@ You can also start a second agent with `tdl c cx` (opencode + claude) (or just `
 
 There's also `tds`, which starts a four-way square with the editor top left, a live diff watcher top right, a terminal bottom left, and opencode bottom right.
 
-You can also start this layout configuration for every subdirectory in the current directory using `tdlm [agent]`, then navigate using `alt + 1/2/3/4/5/...`:
+You can also start this layout configuration for every subdirectory in the current directory using `tdlm [agent]`, then navigate using the `Ctrl + b` prefix followed by a window number:
 
  ![tmux-tdlm](images/tmux-tdlm.webp)
 

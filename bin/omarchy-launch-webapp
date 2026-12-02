@@ -6,6 +6,9 @@
 browser=$(omarchy-cmd-default-browser)
 
 case $browser in
+zen.desktop | firefox.desktop)
+  exec omarchy-launch-browser --new-window "$@"
+  ;;
 google-chrome* | brave* | microsoft-edge* | opera* | vivaldi* | helium*) ;;
 *) browser="chromium.desktop" ;;
 esac

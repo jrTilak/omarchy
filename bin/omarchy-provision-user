@@ -125,8 +125,8 @@ done
 source "$OMARCHY_INSTALL/user/all.sh"
 
 omarchy-refresh-applications
-env -u BROWSER XDG_CURRENT_DESKTOP= xdg-settings set default-web-browser chromium.desktop
-xdg-mime default HEY.desktop x-scheme-handler/mailto
+XDG_CURRENT_DESKTOP= xdg-mime default zen.desktop \
+  text/html x-scheme-handler/http x-scheme-handler/https x-scheme-handler/about x-scheme-handler/unknown
 
 if (( first_install )); then
   mkdir -p "$state_dir/migrations"

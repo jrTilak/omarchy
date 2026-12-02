@@ -44,6 +44,11 @@ announce_network() {
     until nm-online -q -t 86400; do :; done
   fi
 
+  # Zen is installed from the AUR after networking becomes available.
+  if omarchy-cmd-missing zen-browser; then
+    omarchy-launch-floating-terminal-with-presentation omarchy-default-browser --install zen
+  fi
+
   # Both setups install packages, so they wait for the link rather than for the
   # first update. Each invites only once, and only when there is something to
   # set up.

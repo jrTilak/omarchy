@@ -1,5 +1,7 @@
 # Omarchy
 
+This fork keeps personal changes on `my-way`. See [my-way defaults and TODOs](docs/my-way.md).
+
 Omarchy is a beautiful, fun & agentic Linux distribution by DHH.
 
 Read more at [omarchy.org](https://omarchy.org).

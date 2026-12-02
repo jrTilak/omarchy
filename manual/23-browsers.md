@@ -1,8 +1,8 @@
 # Browsers
 
-Omarchy ships with [Chromium](https://www.chromium.org/) as the default browser. It's the plain open-source build, themed to match the rest of your system, and it's what `Super + Shift + Return` opens and what every [web app](25-web-apps.md) runs inside.
+This fork uses [Zen](https://zen-browser.app/) as its default browser. `Super + Shift + Return` opens it, and web shortcuts open in regular browser windows. Zen is installed from the AUR once networking is available at first login.
 
-If Chromium isn't your taste, you're not stuck with it. Under _Install > Browser_ in the Omarchy menu you'll find Chrome, Edge, Brave, Brave Origin, Firefox, and [Zen](https://zen-browser.app/). Pick one and Omarchy installs it, sets up its policy directory, and applies your current theme to it.
+Other browsers remain available under _Install > Browser_.
 
 ## Making one the default
 
@@ -36,4 +36,4 @@ They don't get the Chromium extensions above, and they're not themed by Omarchy,
 
 ## Removing one again
 
-Anything you installed here can be taken back off under _Remove > Browser_. Chromium isn't in that list — it's part of the base system.
+Anything you installed here can be taken back off under _Remove > Browser_. Select another default browser before removing the one you currently use.

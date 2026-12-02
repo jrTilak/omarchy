@@ -72,11 +72,10 @@
     "position": "bottom",
     "pinned": [
       "org.gnome.Nautilus",
-      "chromium",
-      "foot",
+      "zen",
+      "kitty",
       "omacalc",
       "omawrite",
-      "X",
       "YouTube"
     ]
   },
